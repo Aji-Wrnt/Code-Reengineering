@@ -18,7 +18,6 @@ class OrderManagerCharacterizationTest {
     void setUp() {
         manager = new OrderManager();
 
-        // Seed data disalin dari Main.java agar skenario konsisten
         alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
         alice.phoneNumber = "0812-3456-7890";
         alice.street = "Jl. Sudirman No. 1";
@@ -76,7 +75,7 @@ class OrderManagerCharacterizationTest {
         assertEquals("PAID", order.status);
         assertEquals(19200000.0, order.subtotal, 0.01);
         assertEquals(960000.0, order.discount, 0.01);
-        // berat = 2.5 + (0.2 * 2) = 2.9 -> 2.9 * 5000 = 14500 < 15000 (min REGULAR)
+
         assertEquals(15000.0, order.shipping, 0.01);
         assertEquals(2006400.0, order.tax, 0.01);
         assertEquals(20261400.0, order.total, 0.01);
@@ -96,7 +95,6 @@ class OrderManagerCharacterizationTest {
         Order order = manager.createOrder(
             4, cart, "CRYPTO", "PICKUP", null, false, null);
 
-        // Known legacy bug: return null tanpa mengembalikan stok yang sudah dikurangi
         assertNull(order);
         assertEquals(98, manager.findProduct(301).stockQuantity);
         assertEquals(0, manager.getAllOrders().size());
@@ -125,7 +123,6 @@ class OrderManagerCharacterizationTest {
         assertEquals(80, manager.findProduct(401).stockQuantity);
         assertEquals(0.0, reguler.totalSpent, 0.01);
 
-        // Known legacy bug: cancelOrder tidak menolak status CANCELLED
         boolean secondCancel = manager.cancelOrder(citraOrder.orderId);
         assertTrue(secondCancel);
         assertEquals("CANCELLED", citraOrder.status);
