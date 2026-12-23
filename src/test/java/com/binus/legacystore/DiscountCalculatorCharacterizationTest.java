@@ -27,15 +27,12 @@ class DiscountCalculatorCharacterizationTest {
         assertTrue(calculator.isCouponValid("CORPORATE5"));
         assertFalse(calculator.isCouponValid("UNKNOWN_CODE"));
 
-        // VIPONLY: 25% hanya untuk customerType == 3 (VIP)
         assertEquals(250000.0, calculator.calculateCouponDiscount("VIPONLY", 1000000.0, vip), 0.01);
         assertEquals(0.0, calculator.calculateCouponDiscount("VIPONLY", 1000000.0, member), 0.01);
 
-        // CORPORATE5: 5% hanya untuk customerType == 4 (CORPORATE)
         assertEquals(100000.0, calculator.calculateCouponDiscount("CORPORATE5", 2000000.0, corporate), 0.01);
         assertEquals(0.0, calculator.calculateCouponDiscount("CORPORATE5", 2000000.0, regular), 0.01);
 
-        // Verifikasi diskon dasar per tipe customer dan akumulasi calculateTotalDiscount
         assertEquals(0.0, calculator.calculateCustomerDiscount(regular, 1000000.0), 0.01);
         assertEquals(50000.0, calculator.calculateCustomerDiscount(member, 1000000.0), 0.01);
         assertEquals(100000.0, calculator.calculateCustomerDiscount(vip, 1000000.0), 0.01);
