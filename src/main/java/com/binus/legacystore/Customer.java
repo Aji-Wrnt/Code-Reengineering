@@ -16,7 +16,7 @@ public class Customer {
     private String postalCode;
     private String country;
 
-    private int customerType;
+    private CustomerType customerType;
 
     private double totalSpent;
     private int yearJoined;
@@ -33,13 +33,13 @@ public class Customer {
     public Customer() {
     }
 
-    public Customer(int id, String name, String email, int customerType) {
+    public Customer(int id, String name, String email, CustomerType customerType) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.customerType = customerType;
         this.isActive = true;
-        this.yearJoined = 2024;
+        this.yearJoined = SystemConstants.DEFAULT_YEAR_JOINED;
     }
 
     public int getId() {
@@ -106,11 +106,11 @@ public class Customer {
         this.country = country;
     }
 
-    public int getCustomerType() {
+    public CustomerType getCustomerType() {
         return customerType;
     }
 
-    public void setCustomerType(int customerType) {
+    public void setCustomerType(CustomerType customerType) {
         this.customerType = customerType;
     }
 
@@ -179,10 +179,7 @@ public class Customer {
     }
 
     public String getCustomerTypeLabel() {
-        if (customerType == 1) return "REGULAR";
-        if (customerType == 2) return "MEMBER";
-        if (customerType == 3) return "VIP";
-        if (customerType == 4) return "CORPORATE";
-        return "UNKNOWN";
+        if (customerType == null) return "UNKNOWN";
+        return customerType.name();
     }
 }

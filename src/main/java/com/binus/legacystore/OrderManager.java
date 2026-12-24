@@ -12,7 +12,7 @@ public class OrderManager {
     private List<Customer> customers = new ArrayList<>();
     private List<Product> products = new ArrayList<>();
 
-    private int nextOrderId = 1001;
+    private int nextOrderId = SystemConstants.INITIAL_ORDER_ID;
 
     private EmailService emailService = new EmailService();
     private Logger logger = new Logger("[ORDER]");
@@ -91,64 +91,66 @@ public class OrderManager {
         }
 
         double discount = 0;
-        if (customer.getCustomerType() == 1) {
+        if (customer.getCustomerType() == CustomerType.REGULAR) {
             discount = 0;
-        } else if (customer.getCustomerType() == 2) {
-            discount = subtotal * 0.05;
-        } else if (customer.getCustomerType() == 3) {
-            discount = subtotal * 0.10;
-            if (subtotal > 1000000) {
-                discount = subtotal * 0.15;
+        } else if (customer.getCustomerType() == CustomerType.MEMBER) {
+            discount = subtotal * SystemConstants.MEMBER_DISCOUNT_RATE;
+        } else if (customer.getCustomerType() == CustomerType.VIP) {
+            discount = subtotal * SystemConstants.VIP_DISCOUNT_RATE;
+            if (subtotal > SystemConstants.VIP_THRESHOLD_HIGH) {
+                discount = subtotal * SystemConstants.VIP_HIGH_DISCOUNT_RATE;
             }
-        } else if (customer.getCustomerType() == 4) {
-            discount = subtotal * 0.08;
-            if (subtotal > 5000000) {
-                discount = subtotal * 0.12;
+        } else if (customer.getCustomerType() == CustomerType.CORPORATE) {
+            discount = subtotal * SystemConstants.CORPORATE_DISCOUNT_RATE;
+            if (subtotal > SystemConstants.CORPORATE_THRESHOLD_HIGH) {
+                discount = subtotal * SystemConstants.CORPORATE_HIGH_DISCOUNT_RATE;
             }
         }
 
         if (couponCode != null && !couponCode.isEmpty()) {
-            if (couponCode.equals("DISKON10")) {
-                discount += subtotal * 0.10;
-            } else if (couponCode.equals("DISKON20")) {
-                discount += subtotal * 0.20;
-            } else if (couponCode.equals("FREESHIP")) {
-            } else if (couponCode.equals("NEWUSER")) {
+            if (couponCode.equals(SystemConstants.COUPON_DISKON10)) {
+                discount += subtotal * SystemConstants.COUPON_DISKON10_RATE;
+            } else if (couponCode.equals(SystemConstants.COUPON_DISKON20)) {
+                discount += subtotal * SystemConstants.COUPON_DISKON20_RATE;
+            } else if (couponCode.equals(SystemConstants.COUPON_FREESHIP)) {
+            } else if (couponCode.equals(SystemConstants.COUPON_NEWUSER)) {
                 if (customer.getYearJoined() == Calendar.getInstance().get(Calendar.YEAR)) {
-                    discount += subtotal * 0.15;
+                    discount += subtotal * SystemConstants.COUPON_NEWUSER_RATE;
                 }
             }
         }
 
+        ShippingMethod parsedShippingMethod = ShippingMethod.fromString(shippingMethod);
         double shipping = 0;
-        if (shippingMethod.equals("REGULAR")) {
-            shipping = totalWeight * 5000;
-            if (shipping < 15000) shipping = 15000;
-        } else if (shippingMethod.equals("EXPRESS")) {
-            shipping = totalWeight * 10000;
-            if (shipping < 25000) shipping = 25000;
-        } else if (shippingMethod.equals("OVERNIGHT")) {
-            shipping = totalWeight * 20000;
-            if (shipping < 50000) shipping = 50000;
-        } else if (shippingMethod.equals("PICKUP")) {
+        if (parsedShippingMethod == ShippingMethod.REGULAR) {
+            shipping = totalWeight * SystemConstants.SHIPPING_REGULAR_RATE_PER_KG;
+            if (shipping < SystemConstants.SHIPPING_REGULAR_MIN_COST) shipping = SystemConstants.SHIPPING_REGULAR_MIN_COST;
+        } else if (parsedShippingMethod == ShippingMethod.EXPRESS) {
+            shipping = totalWeight * SystemConstants.SHIPPING_EXPRESS_RATE_PER_KG;
+            if (shipping < SystemConstants.SHIPPING_EXPRESS_MIN_COST) shipping = SystemConstants.SHIPPING_EXPRESS_MIN_COST;
+        } else if (parsedShippingMethod == ShippingMethod.OVERNIGHT) {
+            shipping = totalWeight * SystemConstants.SHIPPING_OVERNIGHT_RATE_PER_KG;
+            if (shipping < SystemConstants.SHIPPING_OVERNIGHT_MIN_COST) shipping = SystemConstants.SHIPPING_OVERNIGHT_MIN_COST;
+        } else if (parsedShippingMethod == ShippingMethod.PICKUP) {
             shipping = 0;
         }
-        if (couponCode != null && couponCode.equals("FREESHIP")) {
+        if (couponCode != null && couponCode.equals(SystemConstants.COUPON_FREESHIP)) {
             shipping = 0;
         }
 
-        double tax = (subtotal - discount) * 0.11;
+        double tax = (subtotal - discount) * SystemConstants.TAX_RATE;
         double total = subtotal - discount + shipping + tax;
 
+        PaymentType parsedPaymentType = PaymentType.fromString(paymentType);
         boolean paymentSuccess = false;
-        if (paymentType.equals("CASH")) {
+        if (parsedPaymentType == PaymentType.CASH) {
             paymentSuccess = true;
-        } else if (paymentType.equals("CREDIT_CARD")) {
-            paymentSuccess = total <= 100000000;
-        } else if (paymentType.equals("BANK_TRANSFER")) {
+        } else if (parsedPaymentType == PaymentType.CREDIT_CARD) {
+            paymentSuccess = total <= SystemConstants.CREDIT_CARD_LIMIT;
+        } else if (parsedPaymentType == PaymentType.BANK_TRANSFER) {
             paymentSuccess = true;
-        } else if (paymentType.equals("E_WALLET")) {
-            paymentSuccess = total <= 20000000;
+        } else if (parsedPaymentType == PaymentType.E_WALLET) {
+            paymentSuccess = total <= SystemConstants.E_WALLET_LIMIT;
         } else {
             logger.log("Unknown payment type: " + paymentType);
             return null;
@@ -172,10 +174,10 @@ public class OrderManager {
         order.setShipping(shipping);
         order.setTax(tax);
         order.setTotal(total);
-        order.setPaymentType(paymentType);
-        order.setShippingMethod(shippingMethod);
+        order.setPaymentType(parsedPaymentType);
+        order.setShippingMethod(parsedShippingMethod);
         order.setCouponCode(couponCode);
-        order.setStatus("PAID");
+        order.setStatus(OrderStatus.PAID);
         order.setGift(isGift);
         order.setGiftMessage(giftMessage);
 
@@ -225,7 +227,7 @@ public class OrderManager {
             logger.log("Order not found: " + orderId);
             return false;
         }
-        if (order.getStatus().equals("SHIPPED") || order.getStatus().equals("DELIVERED")) {
+        if (order.getStatus() == OrderStatus.SHIPPED || order.getStatus() == OrderStatus.DELIVERED) {
             logger.log("Cannot cancel order in status: " + order.getStatus());
             return false;
         }
@@ -242,7 +244,7 @@ public class OrderManager {
             c.setTotalSpent(c.getTotalSpent() - order.getTotal());
         }
 
-        order.setStatus("CANCELLED");
+        order.setStatus(OrderStatus.CANCELLED);
         logger.log("Order cancelled: " + orderId);
         return true;
     }
@@ -250,11 +252,11 @@ public class OrderManager {
     public boolean shipOrder(int orderId, String trackingNumber) {
         Order order = findOrder(orderId);
         if (order == null) return false;
-        if (!order.getStatus().equals("PAID")) {
+        if (order.getStatus() != OrderStatus.PAID) {
             logger.log("Order not in PAID status: " + orderId);
             return false;
         }
-        order.setStatus("SHIPPED");
+        order.setStatus(OrderStatus.SHIPPED);
         order.setTrackingNumber(trackingNumber);
         order.setShippedDate(new java.util.Date());
         Customer c = findCustomer(order.getCustomerId());
@@ -281,7 +283,7 @@ public class OrderManager {
         if (c == null) return 0;
         double total = 0;
         for (Order o : orders) {
-            if (o.getCustomerId() == customerId && !o.getStatus().equals("CANCELLED")) {
+            if (o.getCustomerId() == customerId && o.getStatus() != OrderStatus.CANCELLED) {
                 total += o.getTotal();
             }
         }

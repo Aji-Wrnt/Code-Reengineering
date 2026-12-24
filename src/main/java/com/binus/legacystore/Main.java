@@ -8,7 +8,7 @@ public class Main {
     public static void main(String[] args) {
         OrderManager manager = new OrderManager();
 
-        Customer alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
+        Customer alice = new Customer(1, "Alice Wijaya", "alice@example.com", CustomerType.MEMBER);
         alice.setPhoneNumber("0812-3456-7890");
         alice.setStreet("Jl. Sudirman No. 1");
         alice.setCity("Jakarta");
@@ -16,7 +16,7 @@ public class Main {
         alice.setCountry("Indonesia");
         manager.addCustomer(alice);
 
-        Customer bob = new Customer(2, "Bob Santoso", "bob@example.com", 3);
+        Customer bob = new Customer(2, "Bob Santoso", "bob@example.com", CustomerType.VIP);
         bob.setPhoneNumber("0813-1111-2222");
         bob.setStreet("Jl. Thamrin No. 5");
         bob.setCity("Jakarta");
@@ -24,7 +24,7 @@ public class Main {
         bob.setCountry("Indonesia");
         manager.addCustomer(bob);
 
-        Customer corp = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", 4);
+        Customer corp = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", CustomerType.CORPORATE);
         corp.setPhoneNumber("021-555-0000");
         corp.setStreet("Jl. HR Rasuna Said Kav. 22");
         corp.setCity("Jakarta");
@@ -34,7 +34,7 @@ public class Main {
         corp.setContactPerson("Pak Budi");
         manager.addCustomer(corp);
 
-        Customer reguler = new Customer(4, "Citra Dewi", "citra@example.com", 1);
+        Customer reguler = new Customer(4, "Citra Dewi", "citra@example.com", CustomerType.REGULAR);
         reguler.setPhoneNumber("0856-7777-8888");
         reguler.setStreet("Jl. Margonda Raya No. 100");
         reguler.setCity("Depok");
@@ -42,13 +42,13 @@ public class Main {
         reguler.setCountry("Indonesia");
         manager.addCustomer(reguler);
 
-        manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
-        manager.addProduct(new Product(102, "Wireless Mouse",     350000, 1, 0.2, 50));
-        manager.addProduct(new Product(103, "Mechanical Keyboard", 1200000, 1, 1.1, 20));
-        manager.addProduct(new Product(201, "Clean Code (Book)",  450000, 2, 0.6, 30));
-        manager.addProduct(new Product(202, "Refactoring (Book)", 550000, 2, 0.7, 25));
-        manager.addProduct(new Product(301, "T-Shirt Polos",      150000, 3, 0.3, 100));
-        manager.addProduct(new Product(401, "Kopi Arabika 200g",   95000, 4, 0.2, 80));
+        manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, ProductCategory.ELECTRONICS, 2.5, 10));
+        manager.addProduct(new Product(102, "Wireless Mouse",     350000, ProductCategory.ELECTRONICS, 0.2, 50));
+        manager.addProduct(new Product(103, "Mechanical Keyboard", 1200000, ProductCategory.ELECTRONICS, 1.1, 20));
+        manager.addProduct(new Product(201, "Clean Code (Book)",  450000, ProductCategory.BOOKS, 0.6, 30));
+        manager.addProduct(new Product(202, "Refactoring (Book)", 550000, ProductCategory.BOOKS, 0.7, 25));
+        manager.addProduct(new Product(301, "T-Shirt Polos",      150000, ProductCategory.CLOTHING, 0.3, 100));
+        manager.addProduct(new Product(401, "Kopi Arabika 200g",   95000, ProductCategory.FOOD, 0.2, 80));
 
         Map<Integer, Integer> aliceCart = new HashMap<>();
         aliceCart.put(101, 1);

@@ -4,19 +4,19 @@ public class DiscountCalculator {
 
     public double calculateCustomerDiscount(Customer customer, double subtotal) {
         double discount = 0;
-        if (customer.getCustomerType() == 1) {
+        if (customer.getCustomerType() == CustomerType.REGULAR) {
             discount = 0;
-        } else if (customer.getCustomerType() == 2) {
-            discount = subtotal * 0.05;
-        } else if (customer.getCustomerType() == 3) {
-            discount = subtotal * 0.10;
-            if (subtotal > 1000000) {
-                discount = subtotal * 0.15;
+        } else if (customer.getCustomerType() == CustomerType.MEMBER) {
+            discount = subtotal * SystemConstants.MEMBER_DISCOUNT_RATE;
+        } else if (customer.getCustomerType() == CustomerType.VIP) {
+            discount = subtotal * SystemConstants.VIP_DISCOUNT_RATE;
+            if (subtotal > SystemConstants.VIP_THRESHOLD_HIGH) {
+                discount = subtotal * SystemConstants.VIP_HIGH_DISCOUNT_RATE;
             }
-        } else if (customer.getCustomerType() == 4) {
-            discount = subtotal * 0.08;
-            if (subtotal > 5000000) {
-                discount = subtotal * 0.12;
+        } else if (customer.getCustomerType() == CustomerType.CORPORATE) {
+            discount = subtotal * SystemConstants.CORPORATE_DISCOUNT_RATE;
+            if (subtotal > SystemConstants.CORPORATE_THRESHOLD_HIGH) {
+                discount = subtotal * SystemConstants.CORPORATE_HIGH_DISCOUNT_RATE;
             }
         }
         return discount;
@@ -25,25 +25,25 @@ public class DiscountCalculator {
     public double calculateCouponDiscount(String couponCode, double subtotal, Customer customer) {
         if (couponCode == null || couponCode.isEmpty()) return 0;
 
-        if (couponCode.equals("DISKON10")) {
-            return subtotal * 0.10;
-        } else if (couponCode.equals("DISKON20")) {
-            return subtotal * 0.20;
-        } else if (couponCode.equals("FREESHIP")) {
+        if (couponCode.equals(SystemConstants.COUPON_DISKON10)) {
+            return subtotal * SystemConstants.COUPON_DISKON10_RATE;
+        } else if (couponCode.equals(SystemConstants.COUPON_DISKON20)) {
+            return subtotal * SystemConstants.COUPON_DISKON20_RATE;
+        } else if (couponCode.equals(SystemConstants.COUPON_FREESHIP)) {
             return 0;
-        } else if (couponCode.equals("NEWUSER")) {
+        } else if (couponCode.equals(SystemConstants.COUPON_NEWUSER)) {
             if (customer.getYearJoined() == java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)) {
-                return subtotal * 0.15;
+                return subtotal * SystemConstants.COUPON_NEWUSER_RATE;
             }
             return 0;
-        } else if (couponCode.equals("VIPONLY")) {
-            if (customer.getCustomerType() == 3) {
-                return subtotal * 0.25;
+        } else if (couponCode.equals(SystemConstants.COUPON_VIPONLY)) {
+            if (customer.getCustomerType() == CustomerType.VIP) {
+                return subtotal * SystemConstants.COUPON_VIPONLY_RATE;
             }
             return 0;
-        } else if (couponCode.equals("CORPORATE5")) {
-            if (customer.getCustomerType() == 4) {
-                return subtotal * 0.05;
+        } else if (couponCode.equals(SystemConstants.COUPON_CORPORATE5)) {
+            if (customer.getCustomerType() == CustomerType.CORPORATE) {
+                return subtotal * SystemConstants.COUPON_CORPORATE5_RATE;
             }
             return 0;
         }
@@ -57,8 +57,11 @@ public class DiscountCalculator {
 
     public boolean isCouponValid(String couponCode) {
         if (couponCode == null) return false;
-        return couponCode.equals("DISKON10") || couponCode.equals("DISKON20")
-            || couponCode.equals("FREESHIP") || couponCode.equals("NEWUSER")
-            || couponCode.equals("VIPONLY") || couponCode.equals("CORPORATE5");
+        return couponCode.equals(SystemConstants.COUPON_DISKON10)
+            || couponCode.equals(SystemConstants.COUPON_DISKON20)
+            || couponCode.equals(SystemConstants.COUPON_FREESHIP)
+            || couponCode.equals(SystemConstants.COUPON_NEWUSER)
+            || couponCode.equals(SystemConstants.COUPON_VIPONLY)
+            || couponCode.equals(SystemConstants.COUPON_CORPORATE5);
     }
 }

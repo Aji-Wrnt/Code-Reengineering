@@ -29,11 +29,11 @@ public class Invoice {
         sb.append("  ").append(customer.getCountry()).append("\n");
         sb.append("----------------------------------------------------\n");
 
-        if (customer.getCustomerType() == 3) {
+        if (customer.getCustomerType() == CustomerType.VIP) {
             sb.append(">>> VIP CUSTOMER <<<\n");
-        } else if (customer.getCustomerType() == 2) {
+        } else if (customer.getCustomerType() == CustomerType.MEMBER) {
             sb.append(">>> MEMBER <<<\n");
-        } else if (customer.getCustomerType() == 4) {
+        } else if (customer.getCustomerType() == CustomerType.CORPORATE) {
             sb.append(">>> CORPORATE CUSTOMER <<<\n");
             if (customer.getTaxId() != null) {
                 sb.append("Tax ID: ").append(customer.getTaxId()).append("\n");

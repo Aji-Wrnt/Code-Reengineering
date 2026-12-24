@@ -3,20 +3,24 @@ package com.binus.legacystore;
 public class ShippingCalculator {
 
     public double calculateShipping(String method, double totalWeight) {
+        return calculateShipping(ShippingMethod.fromString(method), totalWeight);
+    }
+
+    public double calculateShipping(ShippingMethod method, double totalWeight) {
         double cost = 0;
-        if (method.equals("REGULAR")) {
-            cost = totalWeight * 5000;
-            if (cost < 15000) cost = 15000;
-        } else if (method.equals("EXPRESS")) {
-            cost = totalWeight * 10000;
-            if (cost < 25000) cost = 25000;
-        } else if (method.equals("OVERNIGHT")) {
-            cost = totalWeight * 20000;
-            if (cost < 50000) cost = 50000;
-        } else if (method.equals("PICKUP")) {
+        if (method == ShippingMethod.REGULAR) {
+            cost = totalWeight * SystemConstants.SHIPPING_REGULAR_RATE_PER_KG;
+            if (cost < SystemConstants.SHIPPING_REGULAR_MIN_COST) cost = SystemConstants.SHIPPING_REGULAR_MIN_COST;
+        } else if (method == ShippingMethod.EXPRESS) {
+            cost = totalWeight * SystemConstants.SHIPPING_EXPRESS_RATE_PER_KG;
+            if (cost < SystemConstants.SHIPPING_EXPRESS_MIN_COST) cost = SystemConstants.SHIPPING_EXPRESS_MIN_COST;
+        } else if (method == ShippingMethod.OVERNIGHT) {
+            cost = totalWeight * SystemConstants.SHIPPING_OVERNIGHT_RATE_PER_KG;
+            if (cost < SystemConstants.SHIPPING_OVERNIGHT_MIN_COST) cost = SystemConstants.SHIPPING_OVERNIGHT_MIN_COST;
+        } else if (method == ShippingMethod.PICKUP) {
             cost = 0;
         } else {
-            cost = totalWeight * 5000;
+            cost = totalWeight * SystemConstants.SHIPPING_REGULAR_RATE_PER_KG;
         }
         return cost;
     }
@@ -41,29 +45,33 @@ public class ShippingCalculator {
         double base = calculateShipping(method, weight);
 
         if (!"Indonesia".equalsIgnoreCase(destCountry)) {
-            base = base * 3;
+            base = base * SystemConstants.SHIPPING_INTL_MULTIPLIER;
         }
 
         if (originCity != null && originCity.equalsIgnoreCase(destCity)) {
-            base = base * 0.8;
+            base = base * SystemConstants.SHIPPING_SAME_CITY_MULTIPLIER;
         }
 
         if (expedited) {
-            base = base * 1.5;
+            base = base * SystemConstants.SHIPPING_EXPEDITED_MULTIPLIER;
         }
 
         if (insurance) {
-            base = base + (declaredValue * 0.01);
+            base = base + (declaredValue * SystemConstants.SHIPPING_INSURANCE_RATE);
         }
 
         return base;
     }
 
     public int getEstimatedDeliveryDays(String method) {
-        if (method.equals("REGULAR")) return 5;
-        if (method.equals("EXPRESS")) return 2;
-        if (method.equals("OVERNIGHT")) return 1;
-        if (method.equals("PICKUP")) return 0;
-        return 7;
+        return getEstimatedDeliveryDays(ShippingMethod.fromString(method));
+    }
+
+    public int getEstimatedDeliveryDays(ShippingMethod method) {
+        if (method == ShippingMethod.REGULAR) return SystemConstants.DELIVERY_DAYS_REGULAR;
+        if (method == ShippingMethod.EXPRESS) return SystemConstants.DELIVERY_DAYS_EXPRESS;
+        if (method == ShippingMethod.OVERNIGHT) return SystemConstants.DELIVERY_DAYS_OVERNIGHT;
+        if (method == ShippingMethod.PICKUP) return SystemConstants.DELIVERY_DAYS_PICKUP;
+        return SystemConstants.DELIVERY_DAYS_DEFAULT;
     }
 }

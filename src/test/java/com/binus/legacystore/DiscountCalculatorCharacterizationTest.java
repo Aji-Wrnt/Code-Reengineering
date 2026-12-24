@@ -15,10 +15,10 @@ class DiscountCalculatorCharacterizationTest {
     @BeforeEach
     void setUp() {
         calculator = new DiscountCalculator();
-        regular = new Customer(4, "Citra Dewi", "citra@example.com", 1);
-        member = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
-        vip = new Customer(2, "Bob Santoso", "bob@example.com", 3);
-        corporate = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", 4);
+        regular = new Customer(4, "Citra Dewi", "citra@example.com", CustomerType.REGULAR);
+        member = new Customer(1, "Alice Wijaya", "alice@example.com", CustomerType.MEMBER);
+        vip = new Customer(2, "Bob Santoso", "bob@example.com", CustomerType.VIP);
+        corporate = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", CustomerType.CORPORATE);
     }
 
     @Test
