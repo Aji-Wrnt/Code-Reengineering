@@ -9,7 +9,7 @@ public class Product {
     private double price;
     private double weight;
 
-    private int categoryCode;
+    private ProductCategory category;
     private int stockQuantity;
 
     private String supplierName;
@@ -27,21 +27,21 @@ public class Product {
     public Product() {
     }
 
-    public Product(int id, String name, double price, int categoryCode) {
+    public Product(int id, String name, double price, ProductCategory category) {
         this.productId = id;
         this.name = name;
         this.price = price;
-        this.categoryCode = categoryCode;
+        this.category = category;
         this.isAvailable = true;
-        this.stockQuantity = 100;
-        this.weight = 1.0;
+        this.stockQuantity = SystemConstants.DEFAULT_PRODUCT_STOCK;
+        this.weight = SystemConstants.DEFAULT_PRODUCT_WEIGHT;
     }
 
-    public Product(int id, String name, double price, int categoryCode, double weight, int stock) {
+    public Product(int id, String name, double price, ProductCategory category, double weight, int stock) {
         this.productId = id;
         this.name = name;
         this.price = price;
-        this.categoryCode = categoryCode;
+        this.category = category;
         this.weight = weight;
         this.stockQuantity = stock;
         this.isAvailable = true;
@@ -87,12 +87,12 @@ public class Product {
         this.weight = weight;
     }
 
-    public int getCategoryCode() {
-        return categoryCode;
+    public ProductCategory getCategory() {
+        return category;
     }
 
-    public void setCategoryCode(int categoryCode) {
-        this.categoryCode = categoryCode;
+    public void setCategory(ProductCategory category) {
+        this.category = category;
     }
 
     public int getStockQuantity() {
@@ -168,10 +168,7 @@ public class Product {
     }
 
     public String getCategoryLabel() {
-        if (categoryCode == 1) return "Electronics";
-        if (categoryCode == 2) return "Books";
-        if (categoryCode == 3) return "Clothing";
-        if (categoryCode == 4) return "Food";
-        return "Other";
+        if (category == null) return ProductCategory.OTHER.getLabel();
+        return category.getLabel();
     }
 }

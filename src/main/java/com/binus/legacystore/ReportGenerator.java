@@ -18,7 +18,7 @@ public class ReportGenerator {
         int orderCount = 0;
 
         for (Order o : orders) {
-            if (!o.getStatus().equals("CANCELLED")) {
+            if (o.getStatus() != OrderStatus.CANCELLED) {
                 totalSales += o.getTotal();
                 totalDiscount += o.getDiscount();
                 totalTax += o.getTax();
@@ -68,10 +68,10 @@ public class ReportGenerator {
 
         for (Customer c : customers) {
             if (c.isActive()) activeCustomers++;
-            if (c.getCustomerType() == 1) regularCount++;
-            else if (c.getCustomerType() == 2) memberCount++;
-            else if (c.getCustomerType() == 3) vipCount++;
-            else if (c.getCustomerType() == 4) corporateCount++;
+            if (c.getCustomerType() == CustomerType.REGULAR) regularCount++;
+            else if (c.getCustomerType() == CustomerType.MEMBER) memberCount++;
+            else if (c.getCustomerType() == CustomerType.VIP) vipCount++;
+            else if (c.getCustomerType() == CustomerType.CORPORATE) corporateCount++;
         }
 
         sb.append("Total Customers: ").append(totalCustomers).append("\n");
@@ -107,7 +107,7 @@ public class ReportGenerator {
 
         for (Product p : products) {
             if (p.getStockQuantity() == 0) outOfStockCount++;
-            else if (p.getStockQuantity() < 10) lowStockCount++;
+            else if (p.getStockQuantity() < SystemConstants.LOW_STOCK_THRESHOLD) lowStockCount++;
             totalInventoryValue += p.getPrice() * p.getStockQuantity();
         }
 

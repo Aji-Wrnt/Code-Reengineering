@@ -18,7 +18,7 @@ class OrderManagerCharacterizationTest {
     void setUp() {
         manager = new OrderManager();
 
-        alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
+        alice = new Customer(1, "Alice Wijaya", "alice@example.com", CustomerType.MEMBER);
         alice.setPhoneNumber("0812-3456-7890");
         alice.setStreet("Jl. Sudirman No. 1");
         alice.setCity("Jakarta");
@@ -26,7 +26,7 @@ class OrderManagerCharacterizationTest {
         alice.setCountry("Indonesia");
         manager.addCustomer(alice);
 
-        bob = new Customer(2, "Bob Santoso", "bob@example.com", 3);
+        bob = new Customer(2, "Bob Santoso", "bob@example.com", CustomerType.VIP);
         bob.setPhoneNumber("0813-1111-2222");
         bob.setStreet("Jl. Thamrin No. 5");
         bob.setCity("Jakarta");
@@ -34,7 +34,7 @@ class OrderManagerCharacterizationTest {
         bob.setCountry("Indonesia");
         manager.addCustomer(bob);
 
-        corp = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", 4);
+        corp = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", CustomerType.CORPORATE);
         corp.setPhoneNumber("021-555-0000");
         corp.setStreet("Jl. HR Rasuna Said Kav. 22");
         corp.setCity("Jakarta");
@@ -44,7 +44,7 @@ class OrderManagerCharacterizationTest {
         corp.setContactPerson("Pak Budi");
         manager.addCustomer(corp);
 
-        reguler = new Customer(4, "Citra Dewi", "citra@example.com", 1);
+        reguler = new Customer(4, "Citra Dewi", "citra@example.com", CustomerType.REGULAR);
         reguler.setPhoneNumber("0856-7777-8888");
         reguler.setStreet("Jl. Margonda Raya No. 100");
         reguler.setCity("Depok");
@@ -52,13 +52,13 @@ class OrderManagerCharacterizationTest {
         reguler.setCountry("Indonesia");
         manager.addCustomer(reguler);
 
-        manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
-        manager.addProduct(new Product(102, "Wireless Mouse",     350000, 1, 0.2, 50));
-        manager.addProduct(new Product(103, "Mechanical Keyboard", 1200000, 1, 1.1, 20));
-        manager.addProduct(new Product(201, "Clean Code (Book)",  450000, 2, 0.6, 30));
-        manager.addProduct(new Product(202, "Refactoring (Book)", 550000, 2, 0.7, 25));
-        manager.addProduct(new Product(301, "T-Shirt Polos",      150000, 3, 0.3, 100));
-        manager.addProduct(new Product(401, "Kopi Arabika 200g",   95000, 4, 0.2, 80));
+        manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, ProductCategory.ELECTRONICS, 2.5, 10));
+        manager.addProduct(new Product(102, "Wireless Mouse",     350000, ProductCategory.ELECTRONICS, 0.2, 50));
+        manager.addProduct(new Product(103, "Mechanical Keyboard", 1200000, ProductCategory.ELECTRONICS, 1.1, 20));
+        manager.addProduct(new Product(201, "Clean Code (Book)",  450000, ProductCategory.BOOKS, 0.6, 30));
+        manager.addProduct(new Product(202, "Refactoring (Book)", 550000, ProductCategory.BOOKS, 0.7, 25));
+        manager.addProduct(new Product(301, "T-Shirt Polos",      150000, ProductCategory.CLOTHING, 0.3, 100));
+        manager.addProduct(new Product(401, "Kopi Arabika 200g",   95000, ProductCategory.FOOD, 0.2, 80));
     }
 
     @Test
@@ -72,7 +72,7 @@ class OrderManagerCharacterizationTest {
 
         assertNotNull(order);
         assertEquals(1001, order.getOrderId());
-        assertEquals("PAID", order.getStatus());
+        assertEquals(OrderStatus.PAID, order.getStatus());
         assertEquals(19200000.0, order.getSubtotal(), 0.01);
         assertEquals(960000.0, order.getDiscount(), 0.01);
         assertEquals(15000.0, order.getShipping(), 0.01);
@@ -117,14 +117,14 @@ class OrderManagerCharacterizationTest {
 
         boolean firstCancel = manager.cancelOrder(citraOrder.getOrderId());
         assertTrue(firstCancel);
-        assertEquals("CANCELLED", citraOrder.getStatus());
+        assertEquals(OrderStatus.CANCELLED, citraOrder.getStatus());
         assertEquals(100, manager.findProduct(301).getStockQuantity());
         assertEquals(80, manager.findProduct(401).getStockQuantity());
         assertEquals(0.0, reguler.getTotalSpent(), 0.01);
 
         boolean secondCancel = manager.cancelOrder(citraOrder.getOrderId());
         assertTrue(secondCancel);
-        assertEquals("CANCELLED", citraOrder.getStatus());
+        assertEquals(OrderStatus.CANCELLED, citraOrder.getStatus());
         assertEquals(101, manager.findProduct(301).getStockQuantity());
         assertEquals(82, manager.findProduct(401).getStockQuantity());
         assertEquals(-377400.0, reguler.getTotalSpent(), 0.01);

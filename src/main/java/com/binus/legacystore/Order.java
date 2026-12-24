@@ -19,9 +19,9 @@ public class Order {
     private double tax;
     private double total;
 
-    private String paymentType;
-    private String shippingMethod;
-    private String status;
+    private PaymentType paymentType;
+    private ShippingMethod shippingMethod;
+    private OrderStatus status;
 
     private boolean isGift;
     private String giftMessage;
@@ -38,7 +38,7 @@ public class Order {
 
     public Order() {
         this.orderDate = new Date();
-        this.status = "PENDING";
+        this.status = OrderStatus.PENDING;
     }
 
     public int getOrderId() {
@@ -113,27 +113,27 @@ public class Order {
         this.total = total;
     }
 
-    public String getPaymentType() {
+    public PaymentType getPaymentType() {
         return paymentType;
     }
 
-    public void setPaymentType(String paymentType) {
+    public void setPaymentType(PaymentType paymentType) {
         this.paymentType = paymentType;
     }
 
-    public String getShippingMethod() {
+    public ShippingMethod getShippingMethod() {
         return shippingMethod;
     }
 
-    public void setShippingMethod(String shippingMethod) {
+    public void setShippingMethod(ShippingMethod shippingMethod) {
         this.shippingMethod = shippingMethod;
     }
 
-    public String getStatus() {
+    public OrderStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(OrderStatus status) {
         this.status = status;
     }
 
