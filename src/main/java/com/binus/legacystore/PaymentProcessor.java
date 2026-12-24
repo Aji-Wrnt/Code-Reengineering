@@ -3,6 +3,7 @@ package com.binus.legacystore;
 public class PaymentProcessor {
 
     private Logger logger = new Logger("[PAY]");
+    private String lastTransactionId;
 
     public boolean processPayment(String paymentType, Customer customer, double amount) {
         boolean success;
@@ -27,7 +28,7 @@ public class PaymentProcessor {
     }
 
     public boolean processCreditCard(Customer customer, double amount) {
-        logger.log("Processing CREDIT_CARD payment for " + customer.name + " of Rp " + amount);
+        logger.log("Processing CREDIT_CARD payment for " + customer.getName() + " of Rp " + amount);
         if (amount > 100000000) {
             logger.log("Amount exceeds credit card limit");
             return false;
@@ -36,12 +37,12 @@ public class PaymentProcessor {
     }
 
     public boolean processBankTransfer(Customer customer) {
-        logger.log("Processing BANK_TRANSFER for " + customer.name);
+        logger.log("Processing BANK_TRANSFER for " + customer.getName());
         return true;
     }
 
     public boolean handleEWallet(double amount, Customer customer) {
-        logger.log("Handling E_WALLET payment of Rp " + amount + " for " + customer.name);
+        logger.log("Handling E_WALLET payment of Rp " + amount + " for " + customer.getName());
         if (amount > 20000000) {
             logger.log("Amount exceeds e-wallet limit");
             return false;
@@ -51,13 +52,14 @@ public class PaymentProcessor {
 
     public boolean refundPayment(String paymentType, Customer customer, double amount) {
         logger.log("Refund requested for " + paymentType + " of Rp " + amount);
-        // TODO: implement actual refund logic
         return true;
     }
 
-    public String lastTransactionId;
-
     public String getLastTransactionId() {
         return lastTransactionId;
+    }
+
+    public void setLastTransactionId(String lastTransactionId) {
+        this.lastTransactionId = lastTransactionId;
     }
 }

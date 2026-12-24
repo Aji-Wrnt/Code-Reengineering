@@ -18,11 +18,11 @@ public class ReportGenerator {
         int orderCount = 0;
 
         for (Order o : orders) {
-            if (!o.status.equals("CANCELLED")) {
-                totalSales += o.total;
-                totalDiscount += o.discount;
-                totalTax += o.tax;
-                totalShipping += o.shipping;
+            if (!o.getStatus().equals("CANCELLED")) {
+                totalSales += o.getTotal();
+                totalDiscount += o.getDiscount();
+                totalTax += o.getTax();
+                totalShipping += o.getShipping();
                 orderCount++;
             }
         }
@@ -43,9 +43,9 @@ public class ReportGenerator {
         sb.append("Order Details:\n");
         sb.append("----------------------------------------------------\n");
         for (Order o : orders) {
-            sb.append("Order #").append(o.orderId);
-            sb.append(" - ").append(o.status);
-            sb.append(" - Rp ").append(o.total);
+            sb.append("Order #").append(o.getOrderId());
+            sb.append(" - ").append(o.getStatus());
+            sb.append(" - Rp ").append(o.getTotal());
             sb.append("\n");
         }
         sb.append("====================================================\n");
@@ -67,11 +67,11 @@ public class ReportGenerator {
         int corporateCount = 0;
 
         for (Customer c : customers) {
-            if (c.isActive) activeCustomers++;
-            if (c.customerType == 1) regularCount++;
-            else if (c.customerType == 2) memberCount++;
-            else if (c.customerType == 3) vipCount++;
-            else if (c.customerType == 4) corporateCount++;
+            if (c.isActive()) activeCustomers++;
+            if (c.getCustomerType() == 1) regularCount++;
+            else if (c.getCustomerType() == 2) memberCount++;
+            else if (c.getCustomerType() == 3) vipCount++;
+            else if (c.getCustomerType() == 4) corporateCount++;
         }
 
         sb.append("Total Customers: ").append(totalCustomers).append("\n");
@@ -84,9 +84,9 @@ public class ReportGenerator {
         sb.append("Customer List:\n");
         sb.append("----------------------------------------------------\n");
         for (Customer c : customers) {
-            sb.append(c.id).append(" - ").append(c.name);
+            sb.append(c.getId()).append(" - ").append(c.getName());
             sb.append(" (").append(c.getCustomerTypeLabel()).append(")");
-            sb.append(" - Spent: Rp ").append(c.totalSpent);
+            sb.append(" - Spent: Rp ").append(c.getTotalSpent());
             sb.append("\n");
         }
         sb.append("====================================================\n");
@@ -106,9 +106,9 @@ public class ReportGenerator {
         double totalInventoryValue = 0;
 
         for (Product p : products) {
-            if (p.stockQuantity == 0) outOfStockCount++;
-            else if (p.stockQuantity < 10) lowStockCount++;
-            totalInventoryValue += p.price * p.stockQuantity;
+            if (p.getStockQuantity() == 0) outOfStockCount++;
+            else if (p.getStockQuantity() < 10) lowStockCount++;
+            totalInventoryValue += p.getPrice() * p.getStockQuantity();
         }
 
         sb.append("Total Products: ").append(totalProducts).append("\n");
@@ -119,10 +119,10 @@ public class ReportGenerator {
         sb.append("Product List:\n");
         sb.append("----------------------------------------------------\n");
         for (Product p : products) {
-            sb.append(p.productId).append(" - ").append(p.name);
+            sb.append(p.getProductId()).append(" - ").append(p.getName());
             sb.append(" (").append(p.getCategoryLabel()).append(")");
-            sb.append(" - Stock: ").append(p.stockQuantity);
-            sb.append(" - Price: Rp ").append(p.price);
+            sb.append(" - Stock: ").append(p.getStockQuantity());
+            sb.append(" - Price: Rp ").append(p.getPrice());
             sb.append("\n");
         }
         sb.append("====================================================\n");
