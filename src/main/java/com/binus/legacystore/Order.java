@@ -1,42 +1,211 @@
 package com.binus.legacystore;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
 public class Order {
 
-    public int orderId;
-    public int customerId;
-    public Date orderDate;
+    private int orderId;
+    private int customerId;
+    private Date orderDate;
 
-    public List<OrderItem> items = new ArrayList<>();
+    private List<OrderItem> items = new ArrayList<>();
 
-    public double subtotal;
-    public double discount;
-    public double shipping;
-    public double tax;
-    public double total;
+    private double subtotal;
+    private double discount;
+    private double shipping;
+    private double tax;
+    private double total;
 
-    public String paymentType;
-    public String shippingMethod;
-    public String status;
+    private String paymentType;
+    private String shippingMethod;
+    private String status;
 
-    public boolean isGift;
-    public String giftMessage;
-    public String giftWrapType;
+    private boolean isGift;
+    private String giftMessage;
+    private String giftWrapType;
 
-    public String trackingNumber;
-    public Date shippedDate;
-    public Date deliveredDate;
+    private String trackingNumber;
+    private Date shippedDate;
+    private Date deliveredDate;
 
-    public String couponCode;
+    private String couponCode;
 
-    public String salesPersonId;
-    public String internalNotes;
+    private String salesPersonId;
+    private String internalNotes;
 
     public Order() {
         this.orderDate = new Date();
         this.status = "PENDING";
+    }
+
+    public int getOrderId() {
+        return orderId;
+    }
+
+    public void setOrderId(int orderId) {
+        this.orderId = orderId;
+    }
+
+    public int getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(int customerId) {
+        this.customerId = customerId;
+    }
+
+    public Date getOrderDate() {
+        return orderDate;
+    }
+
+    public void setOrderDate(Date orderDate) {
+        this.orderDate = orderDate;
+    }
+
+    public List<OrderItem> getItems() {
+        return Collections.unmodifiableList(items);
+    }
+
+    public void addItem(OrderItem item) {
+        items.add(item);
+    }
+
+    public double getSubtotal() {
+        return subtotal;
+    }
+
+    public void setSubtotal(double subtotal) {
+        this.subtotal = subtotal;
+    }
+
+    public double getDiscount() {
+        return discount;
+    }
+
+    public void setDiscount(double discount) {
+        this.discount = discount;
+    }
+
+    public double getShipping() {
+        return shipping;
+    }
+
+    public void setShipping(double shipping) {
+        this.shipping = shipping;
+    }
+
+    public double getTax() {
+        return tax;
+    }
+
+    public void setTax(double tax) {
+        this.tax = tax;
+    }
+
+    public double getTotal() {
+        return total;
+    }
+
+    public void setTotal(double total) {
+        this.total = total;
+    }
+
+    public String getPaymentType() {
+        return paymentType;
+    }
+
+    public void setPaymentType(String paymentType) {
+        this.paymentType = paymentType;
+    }
+
+    public String getShippingMethod() {
+        return shippingMethod;
+    }
+
+    public void setShippingMethod(String shippingMethod) {
+        this.shippingMethod = shippingMethod;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public boolean isGift() {
+        return isGift;
+    }
+
+    public void setGift(boolean gift) {
+        isGift = gift;
+    }
+
+    public String getGiftMessage() {
+        return giftMessage;
+    }
+
+    public void setGiftMessage(String giftMessage) {
+        this.giftMessage = giftMessage;
+    }
+
+    public String getGiftWrapType() {
+        return giftWrapType;
+    }
+
+    public void setGiftWrapType(String giftWrapType) {
+        this.giftWrapType = giftWrapType;
+    }
+
+    public String getTrackingNumber() {
+        return trackingNumber;
+    }
+
+    public void setTrackingNumber(String trackingNumber) {
+        this.trackingNumber = trackingNumber;
+    }
+
+    public Date getShippedDate() {
+        return shippedDate;
+    }
+
+    public void setShippedDate(Date shippedDate) {
+        this.shippedDate = shippedDate;
+    }
+
+    public Date getDeliveredDate() {
+        return deliveredDate;
+    }
+
+    public void setDeliveredDate(Date deliveredDate) {
+        this.deliveredDate = deliveredDate;
+    }
+
+    public String getCouponCode() {
+        return couponCode;
+    }
+
+    public void setCouponCode(String couponCode) {
+        this.couponCode = couponCode;
+    }
+
+    public String getSalesPersonId() {
+        return salesPersonId;
+    }
+
+    public void setSalesPersonId(String salesPersonId) {
+        this.salesPersonId = salesPersonId;
+    }
+
+    public String getInternalNotes() {
+        return internalNotes;
+    }
+
+    public void setInternalNotes(String internalNotes) {
+        this.internalNotes = internalNotes;
     }
 }

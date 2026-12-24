@@ -17,37 +17,37 @@ class InvoiceAndReportCharacterizationTest {
         manager = new OrderManager();
 
         alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
-        alice.phoneNumber = "0812-3456-7890";
-        alice.street = "Jl. Sudirman No. 1";
-        alice.city = "Jakarta";
-        alice.postalCode = "10220";
-        alice.country = "Indonesia";
+        alice.setPhoneNumber("0812-3456-7890");
+        alice.setStreet("Jl. Sudirman No. 1");
+        alice.setCity("Jakarta");
+        alice.setPostalCode("10220");
+        alice.setCountry("Indonesia");
         manager.addCustomer(alice);
 
         Customer bob = new Customer(2, "Bob Santoso", "bob@example.com", 3);
-        bob.phoneNumber = "0813-1111-2222";
-        bob.street = "Jl. Thamrin No. 5";
-        bob.city = "Jakarta";
-        bob.postalCode = "10310";
-        bob.country = "Indonesia";
+        bob.setPhoneNumber("0813-1111-2222");
+        bob.setStreet("Jl. Thamrin No. 5");
+        bob.setCity("Jakarta");
+        bob.setPostalCode("10310");
+        bob.setCountry("Indonesia");
         manager.addCustomer(bob);
 
         Customer corp = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", 4);
-        corp.phoneNumber = "021-555-0000";
-        corp.street = "Jl. HR Rasuna Said Kav. 22";
-        corp.city = "Jakarta";
-        corp.postalCode = "12950";
-        corp.country = "Indonesia";
-        corp.taxId = "01.234.567.8-901.000";
-        corp.contactPerson = "Pak Budi";
+        corp.setPhoneNumber("021-555-0000");
+        corp.setStreet("Jl. HR Rasuna Said Kav. 22");
+        corp.setCity("Jakarta");
+        corp.setPostalCode("12950");
+        corp.setCountry("Indonesia");
+        corp.setTaxId("01.234.567.8-901.000");
+        corp.setContactPerson("Pak Budi");
         manager.addCustomer(corp);
 
         Customer reguler = new Customer(4, "Citra Dewi", "citra@example.com", 1);
-        reguler.phoneNumber = "0856-7777-8888";
-        reguler.street = "Jl. Margonda Raya No. 100";
-        reguler.city = "Depok";
-        reguler.postalCode = "16424";
-        reguler.country = "Indonesia";
+        reguler.setPhoneNumber("0856-7777-8888");
+        reguler.setStreet("Jl. Margonda Raya No. 100");
+        reguler.setCity("Depok");
+        reguler.setPostalCode("16424");
+        reguler.setCountry("Indonesia");
         manager.addCustomer(reguler);
 
         manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
@@ -70,17 +70,17 @@ class InvoiceAndReportCharacterizationTest {
         Invoice invoice = new Invoice();
         String output = invoice.generateInvoice(aliceOrder, alice);
 
-        assertTrue(output.contains("INV-" + aliceOrder.orderId));
+        assertTrue(output.contains("INV-" + aliceOrder.getOrderId()));
         assertTrue(output.contains("Alice Wijaya"));
         assertTrue(output.contains(">>> MEMBER <<<"));
         assertTrue(output.contains("Subtotal:"));
-        assertTrue(output.contains(String.format("%.2f", aliceOrder.subtotal)));
+        assertTrue(output.contains(String.format("%.2f", aliceOrder.getSubtotal())));
         assertTrue(output.contains("Discount:"));
-        assertTrue(output.contains(String.format("%.2f", -aliceOrder.discount)));
+        assertTrue(output.contains(String.format("%.2f", -aliceOrder.getDiscount())));
         assertTrue(output.contains("Tax (11%):"));
-        assertTrue(output.contains(String.format("%.2f", aliceOrder.tax)));
+        assertTrue(output.contains(String.format("%.2f", aliceOrder.getTax())));
         assertTrue(output.contains("TOTAL (IDR):"));
-        assertTrue(output.contains(String.format("%.2f", aliceOrder.total)));
+        assertTrue(output.contains(String.format("%.2f", aliceOrder.getTotal())));
         assertTrue(output.contains("Status: PAID"));
     }
 
@@ -91,7 +91,7 @@ class InvoiceAndReportCharacterizationTest {
         String salesReport = rg.generateSalesReport(manager.getAllOrders(), manager.getAllCustomers());
         assertTrue(salesReport.contains("SALES REPORT"));
         assertTrue(salesReport.contains("Total Orders: 1"));
-        assertTrue(salesReport.contains("Order #" + aliceOrder.orderId + " - PAID"));
+        assertTrue(salesReport.contains("Order #" + aliceOrder.getOrderId() + " - PAID"));
 
         String customerReport = rg.generateCustomerReport(manager.getAllCustomers(), manager.getAllOrders());
         assertTrue(customerReport.contains("CUSTOMER REPORT"));

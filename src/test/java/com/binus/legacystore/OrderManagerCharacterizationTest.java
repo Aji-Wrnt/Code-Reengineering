@@ -19,37 +19,37 @@ class OrderManagerCharacterizationTest {
         manager = new OrderManager();
 
         alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
-        alice.phoneNumber = "0812-3456-7890";
-        alice.street = "Jl. Sudirman No. 1";
-        alice.city = "Jakarta";
-        alice.postalCode = "10220";
-        alice.country = "Indonesia";
+        alice.setPhoneNumber("0812-3456-7890");
+        alice.setStreet("Jl. Sudirman No. 1");
+        alice.setCity("Jakarta");
+        alice.setPostalCode("10220");
+        alice.setCountry("Indonesia");
         manager.addCustomer(alice);
 
         bob = new Customer(2, "Bob Santoso", "bob@example.com", 3);
-        bob.phoneNumber = "0813-1111-2222";
-        bob.street = "Jl. Thamrin No. 5";
-        bob.city = "Jakarta";
-        bob.postalCode = "10310";
-        bob.country = "Indonesia";
+        bob.setPhoneNumber("0813-1111-2222");
+        bob.setStreet("Jl. Thamrin No. 5");
+        bob.setCity("Jakarta");
+        bob.setPostalCode("10310");
+        bob.setCountry("Indonesia");
         manager.addCustomer(bob);
 
         corp = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", 4);
-        corp.phoneNumber = "021-555-0000";
-        corp.street = "Jl. HR Rasuna Said Kav. 22";
-        corp.city = "Jakarta";
-        corp.postalCode = "12950";
-        corp.country = "Indonesia";
-        corp.taxId = "01.234.567.8-901.000";
-        corp.contactPerson = "Pak Budi";
+        corp.setPhoneNumber("021-555-0000");
+        corp.setStreet("Jl. HR Rasuna Said Kav. 22");
+        corp.setCity("Jakarta");
+        corp.setPostalCode("12950");
+        corp.setCountry("Indonesia");
+        corp.setTaxId("01.234.567.8-901.000");
+        corp.setContactPerson("Pak Budi");
         manager.addCustomer(corp);
 
         reguler = new Customer(4, "Citra Dewi", "citra@example.com", 1);
-        reguler.phoneNumber = "0856-7777-8888";
-        reguler.street = "Jl. Margonda Raya No. 100";
-        reguler.city = "Depok";
-        reguler.postalCode = "16424";
-        reguler.country = "Indonesia";
+        reguler.setPhoneNumber("0856-7777-8888");
+        reguler.setStreet("Jl. Margonda Raya No. 100");
+        reguler.setCity("Depok");
+        reguler.setPostalCode("16424");
+        reguler.setCountry("Indonesia");
         manager.addCustomer(reguler);
 
         manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
@@ -71,19 +71,18 @@ class OrderManagerCharacterizationTest {
             1, aliceCart, "CREDIT_CARD", "REGULAR", null, false, null);
 
         assertNotNull(order);
-        assertEquals(1001, order.orderId);
-        assertEquals("PAID", order.status);
-        assertEquals(19200000.0, order.subtotal, 0.01);
-        assertEquals(960000.0, order.discount, 0.01);
+        assertEquals(1001, order.getOrderId());
+        assertEquals("PAID", order.getStatus());
+        assertEquals(19200000.0, order.getSubtotal(), 0.01);
+        assertEquals(960000.0, order.getDiscount(), 0.01);
+        assertEquals(15000.0, order.getShipping(), 0.01);
+        assertEquals(2006400.0, order.getTax(), 0.01);
+        assertEquals(20261400.0, order.getTotal(), 0.01);
 
-        assertEquals(15000.0, order.shipping, 0.01);
-        assertEquals(2006400.0, order.tax, 0.01);
-        assertEquals(20261400.0, order.total, 0.01);
-
-        assertEquals(9, manager.findProduct(101).stockQuantity);
-        assertEquals(48, manager.findProduct(102).stockQuantity);
-        assertEquals(20261400.0, alice.totalSpent, 0.01);
-        assertEquals(1, alice.orderHistory.size());
+        assertEquals(9, manager.findProduct(101).getStockQuantity());
+        assertEquals(48, manager.findProduct(102).getStockQuantity());
+        assertEquals(20261400.0, alice.getTotalSpent(), 0.01);
+        assertEquals(1, alice.getOrderHistory().size());
         assertEquals(1, manager.getAllOrders().size());
     }
 
@@ -96,9 +95,9 @@ class OrderManagerCharacterizationTest {
             4, cart, "CRYPTO", "PICKUP", null, false, null);
 
         assertNull(order);
-        assertEquals(98, manager.findProduct(301).stockQuantity);
+        assertEquals(98, manager.findProduct(301).getStockQuantity());
         assertEquals(0, manager.getAllOrders().size());
-        assertEquals(0.0, reguler.totalSpent, 0.01);
+        assertEquals(0.0, reguler.getTotalSpent(), 0.01);
     }
 
     @Test
@@ -111,23 +110,23 @@ class OrderManagerCharacterizationTest {
             4, citraCart, "CASH", "PICKUP", null, true, "Happy birthday!");
 
         assertNotNull(citraOrder);
-        assertEquals(377400.0, citraOrder.total, 0.01);
-        assertEquals(99, manager.findProduct(301).stockQuantity);
-        assertEquals(78, manager.findProduct(401).stockQuantity);
-        assertEquals(377400.0, reguler.totalSpent, 0.01);
+        assertEquals(377400.0, citraOrder.getTotal(), 0.01);
+        assertEquals(99, manager.findProduct(301).getStockQuantity());
+        assertEquals(78, manager.findProduct(401).getStockQuantity());
+        assertEquals(377400.0, reguler.getTotalSpent(), 0.01);
 
-        boolean firstCancel = manager.cancelOrder(citraOrder.orderId);
+        boolean firstCancel = manager.cancelOrder(citraOrder.getOrderId());
         assertTrue(firstCancel);
-        assertEquals("CANCELLED", citraOrder.status);
-        assertEquals(100, manager.findProduct(301).stockQuantity);
-        assertEquals(80, manager.findProduct(401).stockQuantity);
-        assertEquals(0.0, reguler.totalSpent, 0.01);
+        assertEquals("CANCELLED", citraOrder.getStatus());
+        assertEquals(100, manager.findProduct(301).getStockQuantity());
+        assertEquals(80, manager.findProduct(401).getStockQuantity());
+        assertEquals(0.0, reguler.getTotalSpent(), 0.01);
 
-        boolean secondCancel = manager.cancelOrder(citraOrder.orderId);
+        boolean secondCancel = manager.cancelOrder(citraOrder.getOrderId());
         assertTrue(secondCancel);
-        assertEquals("CANCELLED", citraOrder.status);
-        assertEquals(101, manager.findProduct(301).stockQuantity);
-        assertEquals(82, manager.findProduct(401).stockQuantity);
-        assertEquals(-377400.0, reguler.totalSpent, 0.01);
+        assertEquals("CANCELLED", citraOrder.getStatus());
+        assertEquals(101, manager.findProduct(301).getStockQuantity());
+        assertEquals(82, manager.findProduct(401).getStockQuantity());
+        assertEquals(-377400.0, reguler.getTotalSpent(), 0.01);
     }
 }
